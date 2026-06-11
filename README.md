@@ -10,3 +10,24 @@
 实际运行效果
 ![第一次生成图片](image.png)
 ![引导后一次完成](image-1.png)
+
+## Cloudflare Pages 部署
+
+Cloudflare Pages 项目设置：
+
+- Build command: `npm run build`
+- Build output directory: `dist`
+
+本地预览：
+
+```sh
+npm run preview
+```
+
+手动部署到 Pages：
+
+```sh
+npm run deploy
+```
+
+注意不要使用 `wrangler deploy`，它会按 Workers 静态资源部署；如果把输出目录设为仓库根目录 `.`，安装后的 `node_modules` 会被一起扫描并触发 Cloudflare 的单文件大小限制。
